@@ -1,0 +1,61 @@
+JAVA Logic Placement Preparation Test 3
+
+Set 2
+
+1.
+
+class logic{
+    public static void perform(int arr[]){
+        int [] arr1= new int[arr.length];
+        int l=0; 
+        int r=arr.length-1;
+        for(int i=0; i<arr.length; i++){
+            if(arr[i]%2==0)
+                arr1[l++]=arr[i];
+            else
+                arr1[r--]=arr[i];
+        }
+        for(int a: arr1){
+            System.out.print(a+" ");
+        }
+    }
+    public static void main(String[] args) {
+        int [] arr={2,4,1,4,5,9,4,6,5,9};
+        perform(arr);
+    }
+}
+
+
+2.
+
+import java.util.Arrays;
+
+class logic{
+    public static void perform(int arr[], int val){
+        Arrays.sort(arr);
+        for(int a:arr){
+            System.out.print(a+" ");
+        }
+        System.out.println();
+        boolean found= false;
+        int l=0; int r=arr.length-1;
+        while(l<r){
+            int mid=(l+r)/2;
+            if(arr[mid]==val){
+                found=true;
+                System.out.println("element found at "+mid+" index");
+                break;
+            }
+            else if(val>arr[mid]){
+                l=mid+1;
+            }
+            else
+                r=mid-1;
+        }
+    }
+    public static void main(String[] args) {
+        int [] arr={2,4,1,4,5,9,4,6,5,9};
+        int a=6;
+        perform(arr,a);
+    }
+}
