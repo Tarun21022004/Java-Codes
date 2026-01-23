@@ -1,0 +1,54 @@
+JAVA Logic Placement Preparation Test 4
+
+
+
+1.
+
+class practice {
+    static void perform(int arr[]){
+        int [] arr1=new int[arr.length];
+        int x=Integer.MIN_VALUE;
+        int c=0;
+        for(int i=0; i<arr.length; i++){
+            if(arr[i]!= x){
+                arr1[c++]=arr[i];
+                x=arr[i];
+            }
+        }
+        for(int i: arr1){
+            System.out.print(i+" ");
+        }
+    }
+    public static void main(String[] args) {
+       int [] arr={1,1,2,2,3,3,4,6};
+       perform(arr);
+    }
+}
+
+
+2.
+
+
+
+class practice {
+    static void perform(int arr[], int len, int val){
+        int sum=0;
+        for(int i=0; i<val; i++){
+            sum+=arr[i];
+        }
+        int maxSum=sum;
+        for(int i=val; i<len; i++){
+            sum=sum+arr[i]-arr[i-val];
+            if(sum>maxSum){
+                maxSum=sum;
+            }
+        }
+        System.out.println(maxSum);
+    }
+    public static void main(String[] args) {
+       int [] arr={100,200,300,400};
+       int k=2;
+       int len= arr.length;
+       perform(arr, len, k);
+    }
+}
