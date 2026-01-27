@@ -1,0 +1,83 @@
+JAVA Logic Placement Preparation Test 5
+
+
+1.
+
+
+
+class logic{
+    public static void perform(String st, String[] wd){
+        st= st.toLowerCase();
+        for(String str: wd){
+        str=str.toLowerCase();
+        int index=0;
+        int count=0;
+        while((index=st.indexOf(str,index))!=-1){
+            count++;
+            index+=str.length();
+        }
+        System.out.println(str+" "+count);
+       
+    }
+       
+    }
+    public static void main(String[] args) {
+       String sent= "I have 2 Car one is Baleno Car and other is Farari Car but Truck is used for\r\n" + //
+                      "transportation";
+       String[] word={"Car","Truck"};
+        perform(sent, word);
+    }
+}
+
+
+
+
+2.
+
+
+class logic{
+    public static int perform(String st, String wd){
+        st= st.toLowerCase();
+        wd=wd.toLowerCase();
+        int index=0;
+        int count=0;
+        while((index=st.indexOf(wd,index))!=-1){
+            count++;
+            index+=wd.length();
+        }
+        return count;
+    }
+    public static void main(String[] args) {
+       String sent= "Wel come to CDAC it offers DAC in All CDAC centre.";
+       String word="DAC";
+        System.out.println(perform(sent, word));
+    }
+}
+
+
+3.
+
+
+
+class logic{
+    public static boolean perform(String nm){
+        int flag=0;
+        char[] ch=nm.toCharArray();
+        
+        for(int i=0; i<ch.length/2; i++){
+            if(ch[i]!=ch[ch.length-i-1]){
+                flag=1;
+                break;
+            }
+            if(flag==1)
+                return false;
+            else 
+                return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) {
+       String s= "vita";
+        System.out.println(perform(s));
+    }
+}
